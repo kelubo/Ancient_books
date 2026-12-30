@@ -26,6 +26,12 @@
 	\begin{varwidth}[t]{.8\linewidth}#1\end{varwidth}%
 }
 
+% 封面配色（朱墨双色，古籍整理风格）。
+\usepackage{xcolor}
+\definecolor{zhusha}{HTML}{9A3324}
+\definecolor{mo}{HTML}{1F1F1F}
+\definecolor{danmo}{HTML}{6E6A64}
+
 % 数学符号（缺字方框）。
 \usepackage{amsmath,amssymb}
 
@@ -58,16 +64,33 @@
 % 本次整理校语。
 \newcommand{\jiaozhu}[1]{\footnote{校：#1}}
 
-\title{\heiti\zihao{0} 天地阴阳交欢大乐赋}
-\author{〔唐〕白行简\quad 撰\\[1ex]\small 据叶德辉《双梅景闇丛书》第五种本录文并校注}
+% 统一书籍模板（封面用；bookstyle.sty 为 D:/Git/Book/0_book 的快照副本）。
+\usepackage{bookstyle}
+\bookclass{22} % 古籍整理
+\bookdynasty{〔唐〕}
+
+\title{天地阴阳\\交欢大乐赋}
+\author{白行简\quad 撰\\[0.6ex]{\small 据叶德辉《双梅景闇丛书》第五种本录文并校注}}
 \date{2026年12月29日}
+
+% 空白过渡页（twoside 章前补页）一律不显示页码。
+\makeatletter
+\renewcommand{\cleardoublepage}{\clearpage\if@twoside\ifodd\c@page\else
+  \hbox{}\thispagestyle{empty}\newpage\fi\fi}
+\makeatother
 
 \begin{document}
 
-\maketitle
+% 封面（统一书籍模板 · 22 古籍整理；暂不提交，待确认后留用）。
+\bookcover
+\pagestyle{plain}
+
+% 目录单独用罗马数字页码；前言起算正文，阿拉伯数字从 1 开始。
+\frontmatter
+
 \tableofcontents
 
-\frontmatter
+\mainmatter
 
 \chapter{前言}
 
@@ -174,8 +197,6 @@
 \item 原卷残字、不可辨识字一律作 $\square$，不据文意补字；叶本误改而可以从理者，另出校语。
 \item 附录《校勘记》举出叶本与今本的差别及诸家校语，可作进一步研究的起点。
 \end{enumerate}
-
-\mainmatter
 
 \chapter{天地阴阳交欢大乐赋}
 
